@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "buildCommand": "",
+  "framework": null,
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": true
+}
