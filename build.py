@@ -90,11 +90,11 @@ def steps():
     <div><h3>Qualify the introduction.</h3><p>We speak with the prospect about what they need, check it against the criteria you set, and share the context with your team.</p></div>
     </div></div></section>'''
 
-home = f'''<section class="offer-hero"><div class="container offer-grid">
-<div><span class="eyebrow">MARKETING FOR SERVICE BUSINESSES</span>
+home = f'''<section class="offer-hero studio-hero"><div class="container offer-grid">
+<div><span class="eyebrow">WEBSITE DESIGN &amp; MARKETING FOR SERVICE BUSINESSES</span>
 <h1>We help customers find you. <em>Then we qualify the introduction.</em></h1>
-<p class="lede">We manage your website, listings, reviews, and content. Before we introduce a prospect, we check what they need, where they are, and whether they want to speak with your team.</p>
-<div class="hero-actions">{review_link()}<a class="text-link" href="#how-it-works">How it works</a></div></div>
+<p class="lede">We redesign websites around the questions customers ask before they call. We also manage listings, reviews, and content. Before we introduce a prospect, we check what they need, where they are, and whether they want to speak with your team.</p>
+<div class="hero-actions">{review_link()}<a class="text-link" href="#redesign">See a redesign ↓</a></div></div>
 <aside class="industry-panel intro-samples" id="industries"><span class="eyebrow">SAMPLE INTRODUCTIONS</span><h2>What your team receives</h2>
 <details open name="intro-example"><summary>Heating &amp; air conditioning</summary>
 <p><strong>Heat pump replacement estimate</strong><br>A homeowner in your service area wants to replace an aging heat pump within 30 days. They’ve asked for a call to discuss an estimate.</p>
@@ -102,7 +102,19 @@ home = f'''<section class="offer-hero"><div class="container offer-grid">
 <details name="intro-example"><summary>Property management</summary>
 <p><strong>Four rental units under one owner</strong><br>An out-of-state owner needs maintenance coordination for four units in your market. They’ve agreed to a call about management fees and onboarding.</p>
 <a href="{PROPERTY}">Explore property management {icon('arrow')}</a></details>
-<a href="#how-it-works">How it works for other service businesses {icon('arrow')}</a></aside></div></section>{steps()}
+<a href="#how-it-works">How it works for other service businesses {icon('arrow')}</a></aside></div></section>
+<section id="redesign" class="design-study"><div class="container study-grid"><div class="study-caption">
+<span class="eyebrow">ILLUSTRATIVE HVAC REDESIGN</span><h2>From a generic homepage to a specific <em>service call.</em></h2>
+<p>Someone with a broken AC has three questions. Can you fix it? Do you serve my neighborhood? How do I get on the schedule?</p>
+<p>Switch views to see how the opening screen can answer all three.</p>
+{link('Review my website','/book-demo/','text-button')}</div>
+<fieldset class="design-preview"><legend>Compare homepage designs</legend>
+<input type="radio" name="design-view" id="view-before"><label for="view-before">Before</label>
+<input type="radio" name="design-view" id="view-after" checked><label for="view-after">Redesign</label>
+<div class="preview-screen before-screen"><small>EXAMPLE HVAC WEBSITE</small><h3>Welcome to our website</h3><p>We offer quality heating and cooling solutions. Customer satisfaction is our priority.</p><span>Learn more</span></div>
+<div class="preview-screen after-screen"><img src="/assets/hvac-example.webp" alt="Technician servicing an outdoor cooling unit" loading="lazy" width="900" height="640">
+<div><small>EXAMPLE HVAC WEBSITE · AUSTIN, TX</small><h3>AC stopped cooling?</h3><p>AC repair and heat pump service for homeowners in Austin and Round Rock.</p><span>Request a repair visit ↗</span></div></div>
+</fieldset></div></section>{steps()}
 <section class="section service-directory" id="services"><div class="container model-layout"><div><h2>What we can manage for you</h2></div>
 <div class="offer-services">{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in SERVICES)}</div></div></section>{opportunity_model()}
 <section class="section faq-section"><div class="container faq-grid"><h2>Before we talk</h2>{faq([
