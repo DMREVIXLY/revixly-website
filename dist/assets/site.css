@@ -136,3 +136,89 @@
 .after-screen span {background:#c7f59b;color:#173d24;font-weight:700}
 #view-before:checked ~ .after-screen,#view-after:checked ~ .before-screen {display:none}
 @media(max-width:800px){.study-grid{grid-template-columns:1fr}.study-caption h2{max-width:22ch}.preview-screen{min-height:260px}}
+
+.impact-heading {
+  max-width: 49rem;
+  margin-bottom: clamp(1.6rem, 4vw, 3rem);
+}
+.impact-heading p, .outcome-section h2 + p {
+  color: var(--muted);
+  margin-top: 1rem;
+  max-width: 62ch;
+}
+.impact-steps, .outcome-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.impact-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--line);
+}
+.impact-steps li {
+  background: white;
+  padding: clamp(1.35rem, 3.4vw, 2.75rem);
+}
+.impact-steps p, .industry-links p {
+  margin-top: .75rem;
+  color: var(--muted);
+}
+.industry-section { background: #eaf4ee; }
+.industry-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.industry-links > a {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(1.2rem, 2.8vw, 2rem);
+}
+.industry-links > a:hover { border-color: var(--teal); }
+.industry-links > a > span {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+.industry-links .icon { width: 18px; }
+.other-industries { margin-top: 1.5rem; }
+.outcome-section { background: #eef6f4; }
+.outcome-stages {
+  counter-reset: outcome;
+  border-top: 1px solid var(--line);
+}
+.outcome-stages li {
+  counter-increment: outcome;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.outcome-stages li::before {
+  content: counter(outcome);
+  flex: 0 0 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d5eae1;
+  color: #15443c;
+}
+@media (max-width: 800px) {
+  .industry-links { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  .impact-steps { grid-template-columns: 1fr; }
+}

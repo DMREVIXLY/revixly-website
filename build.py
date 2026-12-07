@@ -70,6 +70,7 @@ def write(path,text):
  p=DIST/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
 
 PROPERTY = '/property-management/'
+REMODEL = '/remodeling/'
 REVIEW = '/book-demo/'
 
 def review_link():
@@ -78,31 +79,53 @@ def review_link():
 def opportunity_model():
     return '''<section class="offer-model section" id="fees"><div class="container model-layout">
     <div><span class="eyebrow">HOW FEES WORK</span><h2>One setup fee.<br>Then pay per qualified introduction.</h2></div>
-    <div><p>The setup covers the initial work on your website, listings, and content. After setup, we manage your agreed digital presence without a monthly service fee.</p>
-    <p>Before we begin, we agree on your budget, the fee per introduction, and what makes someone a fit. We personally qualify each opportunity we introduce. Your team handles the sales conversation.</p></div>
+    <div><p>We start with one priority service and market. The setup covers the initial fixes and campaign work we agree on. After setup, we manage the agreed digital presence work without a monthly service fee.</p>
+    <p>Before we begin, we agree on your budget, which introductions are billable, and how to handle duplicates or inquiries outside your criteria. Your team handles the sales conversation.</p></div>
     </div></section>'''
 
 def steps():
-    return '''<section class="section workflow" id="how-it-works"><div class="container">
-    <h2>What we do for your business</h2><div class="workflow-grid">
-    <div><h3>Fix what customers find.</h3><p>We trace the path from your Google listing to your website, correct conflicting details, and make your services and coverage clear.</p></div>
-    <div><h3>Publish what your team knows.</h3><p>We turn the questions you answer every week into FAQs, articles, and social posts people can discover through Google and AI search. We also manage review requests after the work is done.</p></div>
-    <div><h3>Qualify the introduction.</h3><p>We speak with the prospect about what they need, check it against the criteria you set, and share the context with your team.</p></div>
-    </div></div></section>'''
+    return '''<section class="section impact-workflow" id="how-it-works"><div class="container">
+    <div class="impact-heading"><h2>Start with one kind of work you want to win.</h2>
+    <p>Choose a service, a market, and a customer your team has room to take on. We build the first campaign around that fit.</p></div>
+    <ol class="impact-steps">
+    <li><h3>Catch missed inquiries.</h3><p>We test your calls, forms, and chat, then agree on who responds and what happens after hours. We can also help follow up on old inquiries and open estimates when you have permission to contact those customers.</p></li>
+    <li><h3>Give customers a reason to call.</h3><p>We improve the website and listings people find, show relevant work and reviews, and publish answers to the questions they ask before reaching out.</p></li>
+    <li><h3>Introduce people who fit.</h3><p>We confirm what the prospect needs, where they are, when they want help, and whether they’re ready to hear from your team.</p></li>
+    <li><h3>See what turned into business.</h3><p>Your team shares which introductions became conversations, proposals, or wins. We use those outcomes to improve what we publish and who we introduce.</p></li>
+    </ol></div></section>'''
+
+def outcome_section(title, detail, stages):
+    return f'''<section class="section outcome-section"><div class="container model-layout">
+    <div><h2>{escape(title)}</h2><p>{escape(detail)}</p></div>
+    <ol class="outcome-stages">{''.join(f'<li>{escape(stage)}</li>' for stage in stages)}</ol>
+    </div></section>'''
+
+industries = [
+    ('HVAC', '/hvac/', 'Book estimates for repairs or replacements in the ZIP codes your crew serves.'),
+    ('Property management', PROPERTY, 'Meet rental owners whose properties fit your portfolio and follow the conversations through to signed units.'),
+    ('Remodeling', REMODEL, 'Turn project photos and referrals into consultations for kitchens, bathrooms, and larger renovations.'),
+]
 
 home = f'''<section class="offer-hero studio-hero"><div class="container offer-grid">
 <div><span class="eyebrow">WEBSITE DESIGN &amp; MARKETING FOR SERVICE BUSINESSES</span>
 <h1>We help customers find you. <em>Then we qualify the introduction.</em></h1>
-<p class="lede">We redesign websites around the questions customers ask before they call. We also manage listings, reviews, and content. Before we introduce a prospect, we check what they need, where they are, and whether they want to speak with your team.</p>
-<div class="hero-actions">{review_link()}<a class="text-link" href="#redesign">See a redesign ↓</a></div></div>
-<aside class="industry-panel intro-samples" id="industries"><span class="eyebrow">SAMPLE INTRODUCTIONS</span><h2>What your team receives</h2>
+<p class="lede">Revixly improves your website, listings, reviews, and follow-up around the work you want more of. We qualify the prospects we introduce, then work with your team to see which conversations become booked work.</p>
+<div class="hero-actions">{review_link()}<a class="text-link" href="#how-it-works">See how it works</a></div></div>
+<aside class="industry-panel intro-samples"><span class="eyebrow">SAMPLE INTRODUCTIONS</span><h2>What your team receives</h2>
 <details open name="intro-example"><summary>Heating &amp; air conditioning</summary>
 <p><strong>Heat pump replacement estimate</strong><br>A homeowner in your service area wants to replace an aging heat pump within 30 days. They’ve asked for a call to discuss an estimate.</p>
 <a href="/hvac/">Explore HVAC {icon('arrow')}</a></details>
 <details name="intro-example"><summary>Property management</summary>
 <p><strong>Four rental units under one owner</strong><br>An out-of-state owner needs maintenance coordination for four units in your market. They’ve agreed to a call about management fees and onboarding.</p>
 <a href="{PROPERTY}">Explore property management {icon('arrow')}</a></details>
-<a href="#how-it-works">How it works for other service businesses {icon('arrow')}</a></aside></div></section>
+<details name="intro-example"><summary>Remodeling</summary>
+<p><strong>Kitchen remodel consultation</strong><br>A homeowner in your service area wants a full kitchen renovation. Their timeline and budget range fit what you take on, and they’ve agreed to an introductory call.</p>
+<a href="{REMODEL}">Explore remodeling {icon('arrow')}</a></details></aside></div></section>{steps()}
+<section class="section industry-section" id="industries"><div class="container">
+<div class="impact-heading"><h2>What would you like more of?</h2><p>See what we’d improve, who we’d introduce, and what we’d track for your business.</p></div>
+<div class="industry-links">{''.join(f'<a href="{url}"><h3>{name}</h3><p>{description}</p><span>Explore {name.lower()} {icon("arrow")}</span></a>' for name, url, description in industries)}</div>
+<p class="other-industries">Run another service business? Bring one job or contract you’d like to win more often. <a class="text-link" href="{REVIEW}">Talk through a campaign with us</a>.</p>
+</div></section>
 <section id="redesign" class="design-study"><div class="container study-grid"><div class="study-caption">
 <span class="eyebrow">ILLUSTRATIVE HVAC REDESIGN</span><h2>From a generic homepage to a specific <em>service call.</em></h2>
 <p>Someone with a broken AC has three questions. Can you fix it? Do you serve my neighborhood? How do I get on the schedule?</p>
@@ -114,12 +137,15 @@ home = f'''<section class="offer-hero studio-hero"><div class="container offer-g
 <div class="preview-screen before-screen"><small>EXAMPLE HVAC WEBSITE</small><h3>Welcome to our website</h3><p>We offer quality heating and cooling solutions. Customer satisfaction is our priority.</p><span>Learn more</span></div>
 <div class="preview-screen after-screen"><img src="/assets/hvac-example.webp" alt="Technician servicing an outdoor cooling unit" loading="lazy" width="900" height="640">
 <div><small>EXAMPLE HVAC WEBSITE · AUSTIN, TX</small><h3>AC stopped cooling?</h3><p>AC repair and heat pump service for homeowners in Austin and Round Rock.</p><span>Request a repair visit ↗</span></div></div>
-</fieldset></div></section>{steps()}
+</fieldset></div></section>
+{outcome_section('Follow each opportunity to the outcome.', 'See where the inquiry came from and what happened after the handoff. Your team shares the outcome, so we can tell which work led to conversations and which conversations led to sales.', ['Qualified introduction', 'Conversation held', 'Estimate or proposal sent', 'Job booked or agreement signed'])}
 <section class="section service-directory" id="services"><div class="container model-layout"><div><h2>What we can manage for you</h2></div>
 <div class="offer-services">{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in SERVICES)}</div></div></section>{opportunity_model()}
 <section class="section faq-section"><div class="container faq-grid"><h2>Before we talk</h2>{faq([
     ('What counts as a qualified opportunity?', 'We agree on the service needed, location, and decision-maker before outreach starts. We speak with the prospect to confirm fit and interest in talking with your team before making an introduction.'),
     ('How can I see what the work generates?', 'We review the changes made and the introductions delivered with you. Your team tells us which conversations became proposals or paying customers so we can connect the work to actual business.'),
+    ('Can you help with inquiries we already have?', 'Yes, when follow-up is part of the scope and you have permission to contact those customers. We agree on which missed inquiries or open estimates to revisit and track those separately from new opportunities.'),
+    ('Can you book appointments for us?', 'We can discuss direct booking when your team can provide availability and agree on who handles the appointment. We confirm the process before it goes live.'),
     ('What should I bring to the first call?', 'Send your website, the area you serve, and the kind of customer you want to reach. We will use those details to review what someone finds when they look you up.')
 ])}</div></section>{cta()}'''
 
@@ -135,7 +161,7 @@ property_page = f'''<section class="offer-hero"><div class="container offer-grid
 <div><h3>Answer owner questions.</h3><p>We use your answers about repairs, tenant placement, and owner reporting to write service pages, FAQs, articles, and social posts. We help request reviews from customers familiar with your work.</p></div>
 <div><h3>Speak to the owner.</h3><p>We confirm where the rental is, the property type and unit count, what management help the owner wants, and whether they want to speak with you. Together we decide which criteria qualify an introduction.</p></div>
 </div></div></section>{opportunity_model()}
-<section class="section"><div class="container model-layout"><h2>Follow an introduction through to signed units.</h2><div><p>One owner can bring several doors. Alongside the work we publish, we review who was introduced, which owners spoke with you, and how many units you signed, using the outcomes your team shares.</p></div></div></section>{cta()}'''
+{outcome_section('Follow owner introductions through to signed units.', 'One owner can bring several rentals. We review who was introduced, which owners spoke with you, and how many units you signed, using the outcomes your team shares.', ['Qualified owner', 'Owner consultation held', 'Management proposal sent', 'Agreement signed and units recorded'])}{cta()}'''
 write('property-management/index.html', doc('Property Management Marketing & Owner Introductions | Revixly',
     'Revixly helps rental owners discover your property management company, answers their questions online, and personally qualifies owner introductions.', property_page, PROPERTY))
 hvac = f'''<section class="offer-hero"><div class="container offer-grid"><div><span class="eyebrow">MARKETING FOR HVAC CONTRACTORS</span>
@@ -148,9 +174,28 @@ hvac = f'''<section class="offer-hero"><div class="container offer-grid"><div><s
 <div><h3>Show where you work.</h3><p>We compare your listing, hours, phone number, and service pages so homeowners know which jobs you handle and how to reach your team.</p></div>
 <div><h3>Answer the questions before the call.</h3><p>We turn your technicians’ answers about repairs, replacements, and seasonal maintenance into useful pages and posts. We also help request reviews after completed work.</p></div>
 <div><h3>Check whether the job fits.</h3><p>For each introduction, we confirm the service location, equipment or job requested, timing, and interest in a call. Your team schedules the visit and tells us which estimates became booked jobs.</p></div>
-</div></div></section>{opportunity_model()}{cta()}'''
+</div></div></section>{outcome_section('See which estimates became booked work.', 'We record the job type and source for each introduction. Your team shares the estimate and booking outcome so we can see where to focus the next campaign.', ['Qualified homeowner', 'Estimate held', 'Quote sent', 'Job booked'])}
+{opportunity_model()}{cta()}'''
 write('hvac/index.html', doc('HVAC Marketing & Qualified Customer Introductions | Revixly',
     'Reach homeowners looking for HVAC repairs, maintenance, and replacement estimates in your service area. See how Revixly qualifies introductions.', hvac, '/hvac/'))
+
+remodeling = f'''<section class="offer-hero"><div class="container offer-grid"><div>
+<span class="eyebrow">MARKETING FOR REMODELERS &amp; DESIGN-BUILD FIRMS</span>
+<h1>Turn your best projects into <em>your next consultation.</em></h1>
+<p class="lede">Show homeowners the kind of work you want to do again. We connect your portfolio to a clear inquiry path and qualify the homeowners we introduce.</p>
+<div class="hero-actions">{review_link()}<a class="text-link" href="#fees">How fees work</a></div></div>
+<aside class="field-note"><span class="eyebrow">EXAMPLE · A KITCHEN REMODEL</span>
+<h2>“Can you open up my kitchen without rebuilding the whole first floor?”</h2>
+<p>A finished photo shows the result. A project page can also explain the original layout, what changed, and how the team handled constraints. Give homeowners a way to ask about a similar project right there.</p></aside></div></section>
+<section class="section workflow"><div class="container"><h2>From project inspiration to a conversation</h2><div class="workflow-grid">
+<div><h3>Feature the work you want again.</h3><p>Pick a project type and service area. Turn relevant project photos into case studies that explain the scope, design decisions, and questions homeowners bring to a consultation.</p></div>
+<div><h3>Make it easy to inquire.</h3><p>Give each project page a clear next step. Set up an inquiry path for location, project type, timing, and budget range, then agree on who follows up.</p></div>
+<div><h3>Check the project fit.</h3><p>We confirm the scope, location, timeline, and budget expectations against your criteria and check that the homeowner wants to talk. Your team handles discovery, pricing, and the proposal.</p></div>
+</div></div></section>
+{outcome_section('Follow each project through to a decision.', 'We track inquiries by project type and source. Your team shares which introductions became consultations, proposals, and signed projects.', ['Qualified project', 'Consultation held', 'Proposal sent', 'Project signed'])}
+{opportunity_model()}{cta()}'''
+write('remodeling/index.html', doc('Marketing for Remodelers & Design-Build Firms | Revixly',
+    'Turn kitchen, bathroom, and whole-home remodeling portfolios into qualified project consultations. See how Revixly helps homeowners find and contact your firm.', remodeling, REMODEL))
 site_identity = {
     "@context": "https://schema.org",
     "@graph": [
@@ -166,7 +211,7 @@ site_identity = {
     ]
 }
 home_metadata = '<meta property="og:site_name" content="Revixly">' + f'<script type="application/ld+json">{json.dumps(site_identity)}</script>'
-write('index.html',doc('Revixly | AI Marketing & Qualified Introductions','Revixly manages your website, listings, reviews, and content and personally qualifies introductions. One-time setup, then pay per qualified opportunity.',home,extra=home_metadata))
+write('index.html',doc('Revixly | Websites, Marketing & Qualified Introductions','Revixly manages your website, listings, reviews, and content and personally qualifies introductions. One-time setup, then pay per qualified opportunity.',home,extra=home_metadata))
 
 for s in SERVICES:
  other=[x for x in SERVICES if x!=s][:2]
@@ -191,7 +236,7 @@ book = f'''<section class="section booking-section"><div class="container bookin
 <p class="lede">We’ll walk through your website and listings the way a prospective customer would, then show you where they might hesitate before calling.</p>
 <div class="booking-agenda"><div><span>01</span><p>Look at what appears when someone searches your name.</p></div>
 <div><span>02</span><p>Compare what your team does best with what a customer can find.</p></div>
-<div><span>03</span><p>Discuss what a qualified introduction would look like for you.</p></div></div></div>
+<div><span>03</span><p>Pick the kind of work you want more of and discuss what we’d change and measure first.</p></div></div></div>
 <div class="booking-card"><h2>Choose a time for your review</h2><p>The review takes 15 minutes. Our calendar reserves a 30-minute slot, so there’s time for questions if you want to stay.</p>
 {link('Choose a time on Calendly', BOOK)}
 <p>Prefer to arrange just 15 minutes? <a class="text-link" href="{review_email}">Request a time by email</a>.</p></div></div></section>'''
@@ -222,7 +267,7 @@ for slug,(title,intro,sections) in legal.items():
  write(slug+'/index.html',doc(title+' | Revixly',intro,body,'/'+slug+'/'))
 write('404.html',doc('Page not found | Revixly','Find your way back to Revixly.',f'<section class="section missing"><div class="container"><span class="eyebrow">404 · A SMALL DETOUR</span><h1>Let’s get you<br><em>back on track.</em></h1><p>This page could not be found.</p>{link("Back to Revixly","/")}</div></section>'))
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://www.revixly.com/sitemap.xml\n')
-routes=['/', PROPERTY, '/hvac/']+[f'/platform/{s["slug"]}/' for s in SERVICES]+['/platform/dashboard/','/about/','/contact/','/book-demo/','/privacy/','/terms/']
+routes=['/', PROPERTY, '/hvac/', REMODEL]+[f'/platform/{s["slug"]}/' for s in SERVICES]+['/platform/dashboard/','/about/','/contact/','/book-demo/','/privacy/','/terms/']
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://www.revixly.com{r}</loc></url>' for r in routes)+'</urlset>')
 write('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/*\n  Cache-Control: public, max-age=86400\n')
 # A compact favicon derived from the same R form, used only as interface branding.
