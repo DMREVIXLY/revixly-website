@@ -36,3 +36,46 @@
   document.getElementById('save-edit')?.addEventListener('click',()=>{if(!note.value.trim()){message('Add a short note describing the change you’d like.');note.focus();return;}status.textContent='Changes requested in this demonstration';count.textContent='1 post';approve.disabled=false;approve.innerHTML='Approve sample post <span aria-hidden="true">✓</span>';editPanel.hidden=true;edit.setAttribute('aria-expanded','false');reset.hidden=false;message('Your demo feedback is recorded for this page session. Nothing was sent to Revixly.');});
   reset?.addEventListener('click',()=>{status.textContent='Awaiting your review';count.textContent='1 post';approve.disabled=false;approve.innerHTML='Approve sample post <span aria-hidden="true">✓</span>';note.value='';editPanel.hidden=true;edit.setAttribute('aria-expanded','false');reset.hidden=true;message('The demonstration has been reset.');});
 })();
+
+
+(() => {
+  const widget = document.createElement('div');
+  widget.className = 'rev-chat';
+  widget.innerHTML = `<section hidden aria-label="Revixly chat"><header><strong>Ask Revixly</strong><button type="button" aria-label="Close chat">×</button></header><div class="chat-body"><p>Ask about services, fees, or qualified introductions.</p><div role="log" aria-live="polite"></div><div class="chat-options"><button>Services</button><button>Fees</button><button>Request a review</button></div><form><label>Your question<input required maxlength="500" autocomplete="off"></label><button>Ask</button></form><form hidden class="chat-lead"><label>Your email<input type="email" required maxlength="254"></label><label>What would you like help with?<textarea required maxlength="900"></textarea></label><button>Open email draft</button><small>Send the draft in your email app to reach info@revixly.com.</small></form></div></section><button class="chat-launch" aria-expanded="false">Ask Revixly</button>`;
+  document.body.append(widget);
+  const panel = widget.querySelector('section'), launch = widget.querySelector('.chat-launch');
+  const [question, lead] = widget.querySelectorAll('form');
+  const field = question.querySelector('input'), log = widget.querySelector('[role="log"]');
+  function toggle(open) {
+    panel.hidden = !open;
+    launch.setAttribute('aria-expanded', String(open));
+    (open ? field : launch).focus();
+  }
+  launch.onclick = () => toggle(panel.hidden);
+  widget.querySelector('header button').onclick = () => toggle(false);
+  widget.onkeydown = event => { if (event.key === 'Escape') toggle(false); };
+  function answer(query) {
+    const topics = [
+      [/price|pricing|cost|fees?|monthly|budget/i, 'There is a one-time setup fee. After setup, there is no monthly service fee for the agreed digital presence work. We agree on a budget and fee per qualified introduction before starting.'],
+      [/qualif|introduction|leads?/i, 'We agree on fit with you, then personally check the prospect’s needs, location, and interest before making an introduction.'],
+      [/property|landlord|rental/i, 'For property managers, we help rental owners find your expertise and qualify introductions by location, property type, unit count, and interest.'],
+      [/service|marketing|seo|reviews|social|listing/i, 'We improve websites and listings, manage review requests, and turn customer questions into FAQs, articles, and social posts.'],
+      [/address|located|phone|contact/i, 'Reach us at +1 (409) 302-2693 or info@revixly.com. Our address is 1007 N Orange St., 4th Floor, Suite #5702, Wilmington, DE 19801.']
+    ];
+    const review = /request|book|demo|meeting|15.minute/i.test(query);
+    const match = topics.find(([pattern]) => pattern.test(query));
+    const response = document.createElement('p');
+    response.textContent = review ? 'Tell us about your business to request a 15-minute review.' : match ? match[1] : 'Our team can help with that question. Send it to us below.';
+    log.replaceChildren(response);
+    lead.hidden = !review && !!match;
+    if (!lead.hidden && !review) lead.querySelector('textarea').value = query;
+    if (review && !lead.querySelector('textarea').value) lead.querySelector('textarea').value = 'I would like a 15-minute website review.';
+  }
+  widget.querySelectorAll('.chat-options button').forEach(button => button.onclick = () => answer(button.textContent));
+  question.onsubmit = event => { event.preventDefault(); answer(field.value); field.value = ''; };
+  lead.onsubmit = event => {
+    event.preventDefault();
+    const body = lead.querySelector('textarea').value + '\n\nReply to: ' + lead.querySelector('input').value;
+    window.location.href = 'mailto:info@revixly.com?subject=Revixly%20website%20inquiry&body=' + encodeURIComponent(body);
+  };
+})();
