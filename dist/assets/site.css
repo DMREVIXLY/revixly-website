@@ -48,3 +48,22 @@
   .offer-grid, .model-layout { grid-template-columns: 1fr; }
   .offer-grid h1 { max-width: 18ch; }
 }
+
+.company-contact {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  color: var(--ink);
+  font-style: normal;
+  line-height: 1.65;
+}
+.footer-brand .company-contact { font-size: .875rem; }
+.company-contact a:hover { text-decoration: underline; }
+.contact-location { padding: 0 0 clamp(3rem, 8vw, 7rem); }
+.contact-location h2 { margin-bottom: 1.25rem; }
+.contact-location iframe {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}

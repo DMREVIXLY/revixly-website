@@ -1,5 +1,6 @@
 from pathlib import Path
 from html import escape
+from urllib.parse import quote
 import json, shutil
 ROOT=Path(__file__).parent; DIST=ROOT/'dist'; A=DIST/'assets'; A.mkdir(parents=True,exist_ok=True)
 # Brand assets are committed in dist/assets.
@@ -25,7 +26,7 @@ def icon(name,cls=''):
  return f'<svg class="icon {cls}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 def link(text,href,kind='primary'):
  return f'<a class="button {kind}" href="{href}">{text}{icon("arrow")}</a>'
-def logo():return '<a class="brand" href="/" aria-label="Revixly home"><span class="brand-crop"><img src="/assets/brand.png" alt="Revixly" width="2048" height="768"></span></a>'
+def logo():return '<a class="brand" href="/" aria-label="Revixly home"><span class="brand-crop"><img src="/assets/brand.png" alt="Revixly" width="1024" height="384" style="height:auto"></span></a>'
 SERVICES=[
  dict(slug='social',title='Social Media Management for Service Businesses',name='Social media',tag='A presence worth following.',desc='Stay active, relevant, and recognizable with social content managed for you.',icon='social',num='01',heading='Social media management<br>for <em>service businesses.</em>',intro='Turn good intentions into a consistent social presence. We help plan, create, and manage content, while you stay close to what goes out.',eyebrow='SOCIAL MEDIA, MANAGED',benefit='Keep showing up. Keep your time.',detail='A busy week should not mean another quiet week on your social profiles. Build a publishing rhythm that reflects your business and gives people a reason to remember you.',deliver=[('A plan with a purpose','A content direction shaped around your services, audience, and priorities.'),('Content that sounds like you','Captions and creative built around your business, with your feedback in the process.'),('A clear approval workflow','Review upcoming content and request changes before approved posts are scheduled.'),('A useful view of progress','See the work being done and discuss what to improve next.')],steps=[('Align','We learn your business, voice, and goals.'),('Create & review','We prepare content for your feedback and approval.'),('Publish & refine','Approved content is scheduled and the next cycle improves on what we learn.')],faq=[('Which social channels can you help with?','We discuss your current Instagram, Facebook, LinkedIn, and other business profiles, then confirm the supported channels and scope in your proposal.'),('Do I get to approve the content?','An approval process is part of the proposed workflow. We agree on reviewers, timing, and how revisions are handled before work starts.'),('Do I need to provide photos?','Real photos and short videos of your work make content more specific. We will agree on what you can supply and what creative support is included.'),('How many posts are included?','Content volume, channels, and reporting are tailored to your agreed plan. Your proposal will state the deliverables clearly.')]),
  dict(slug='reviews',title='Review & Business Listing Management',name='Reviews & listings',tag='Make trust easier to earn.',desc='Build a clearer reputation and more consistent business information.',icon='reviews',num='02',heading='Review and listing<br><em>management.</em>',intro='Help customers find accurate information, share genuine feedback, and understand what makes your business worth choosing.',eyebrow='REVIEWS & LISTINGS',benefit='Confidence starts before the first call.',detail='People check the details. Your hours, services, location, and customer feedback should tell a consistent story wherever they find you.',deliver=[('A reputation baseline','Understand the profiles, business details, and feedback that deserve attention.'),('A review request process','Create a practical way to invite honest feedback after customer interactions.'),('Accurate business information','Prioritize corrections to the listings and directories included in your plan.'),('Thoughtful review responses','Agree on a response process and tone for both praise and concerns.')],steps=[('Review','We assess your current profiles and information.'),('Organize','We agree on listing corrections and feedback workflows.'),('Maintain','We review activity and keep improving the process.')],faq=[('Can you guarantee five-star reviews?','No. Reviews should reflect genuine customer experiences. The goal is a consistent process for honest feedback, not a guaranteed rating.'),('Which directories are included?','We confirm the relevant profiles, supported directories, and access requirements in your proposal.'),('Can you remove negative reviews?','We do not promise removal. We can help assess feedback and discuss response or reporting options where platform rules permit.'),('Can this cover more than one location?','Yes, we can discuss a location-by-location scope, with clear responsibilities and reporting for each.')]),
@@ -37,8 +38,25 @@ def header():
  items=''.join(f'<a href="/platform/{s["slug"]}/"><span class="menu-icon">{icon(s["icon"])}</span><span>{s["name"]}<small>{s["tag"]}</small></span>{icon("arrow")}</a>' for s in SERVICES)
  return f'''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-wrap">{logo()}<nav class="desktop-nav" aria-label="Main navigation"><details class="service-menu"><summary>Services {icon('chevron')}</summary><div class="mega-menu">{items}</div></details><a href="/#how-it-works">How it works</a><a href="/property-management/">Property management</a><a href="/about/">Our approach</a></nav><div class="nav-actions"><a class="login-link" href="{APP}">Client login</a>{link('Request a review','/book-demo/','primary small')}<button class="mobile-toggle" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false">{icon('menu')}</button></div></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}<a href="/property-management/">Property management</a><a href="/about/">Our approach</a><a href="{APP}">Client login</a></nav></header>'''
 
+STREET = '1007 N Orange St.'
+SUITE = '4th Floor, Suite #5702'
+CITY_LINE = 'Wilmington, Delaware 19801'
+PHONE = '+1 (409) 302-2693'
+TEL = '+14093022693'
+EMAIL = 'info@revixly.com'
+MAP_QUERY = quote(f'{STREET}, {SUITE}, {CITY_LINE}, United States', safe='')
+MAP_URL = f'https://www.google.com/maps/search/?api=1&amp;query={MAP_QUERY}'
+
+def contact_details():
+    return f'''<address class="company-contact">
+    <span>{STREET}<br>{SUITE}<br>{CITY_LINE}<br>United States</span>
+    <a href="tel:{TEL}">{PHONE}</a>
+    <a href="mailto:{EMAIL}">{EMAIL}</a>
+    <a class="text-link" href="{MAP_URL}">Open in Google Maps</a>
+    </address>'''
+
 def footer():
- return f'''<footer><div class="container footer-main"><div class="footer-brand">{logo()}<p>Hands-on marketing and qualified introductions for service businesses.</p><a class="text-link" href="mailto:info@revixly.com">info@revixly.com</a></div><div><span class="footer-label">EXPLORE</span>{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}</div><div><span class="footer-label">REVIXLY</span><a href="/about/">Our approach</a><a href="/platform/dashboard/">Workspace preview</a><a href="/contact/">Contact</a><a href="{APP}">Client login</a></div><div class="footer-note"><span class="footer-label">YOUR FIRST CONVERSATION</span><p>See what a potential customer finds when they look you up.</p>{link('Request a 15-minute review','/book-demo/','text-button')}</div></div><div class="container footer-bottom"><span>© 2026 Revixly, LLC</span><div><a href="/privacy/">Privacy</a><a href="/terms/">Website terms</a><a href="#top">Back to top ↑</a></div></div></footer>'''
+ return f'''<footer><div class="container footer-main"><div class="footer-brand">{logo()}<p>Hands-on marketing and qualified introductions for service businesses.</p>{contact_details()}</div><div><span class="footer-label">EXPLORE</span>{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}</div><div><span class="footer-label">REVIXLY</span><a href="/about/">Our approach</a><a href="/platform/dashboard/">Workspace preview</a><a href="/contact/">Contact</a><a href="{APP}">Client login</a></div><div class="footer-note"><span class="footer-label">YOUR FIRST CONVERSATION</span><p>See what a potential customer finds when they look you up.</p>{link('Request a 15-minute review','/book-demo/','text-button')}</div></div><div class="container footer-bottom"><span>© 2026 Revixly, LLC</span><div><a href="/privacy/">Privacy</a><a href="/terms/">Website terms</a><a href="#top">Back to top ↑</a></div></div></footer>'''
 
 def cta():
     return f'''<section class="closing section"><div class="container closing-inner"><h2>What do customers find<br>when they <em>look you up?</em></h2><div class="closing-bottom"><p>Bring your website. We’ll look at it together and share a few specific observations about your business.</p>{review_link()}</div></div></section>'''
@@ -113,7 +131,11 @@ site_identity = {
          "url": "https://www.revixly.com/", "name": "Revixly",
          "publisher": {"@id": "https://www.revixly.com/#organization"}},
         {"@type": "Organization", "@id": "https://www.revixly.com/#organization",
-         "name": "Revixly", "legalName": "Revixly, LLC", "url": "https://www.revixly.com/"}
+         "name": "Revixly", "legalName": "Revixly, LLC", "url": "https://www.revixly.com/",
+         "email": EMAIL, "telephone": TEL,
+         "address": {"@type": "PostalAddress", "streetAddress": f"{STREET}, {SUITE}",
+                     "addressLocality": "Wilmington", "addressRegion": "DE",
+                     "postalCode": "19801", "addressCountry": "US"}}
     ]
 }
 home_metadata = '<meta property="og:site_name" content="Revixly">' + f'<script type="application/ld+json">{json.dumps(site_identity)}</script>'
@@ -127,6 +149,12 @@ for s in SERVICES:
 about=f'''<section class="section about-hero"><div class="container"><span class="eyebrow">OUR APPROACH</span><h1>Good businesses.<br>Real people.<br><em>Thoughtful work.</em></h1><div class="about-intro"><p class="lede">Revixly is an AI marketing agency that helps service businesses turn the expertise their customers already value into reasons for the next customer to call.</p><p>Running a business asks a lot of you. Keeping profiles active, details accurate, and conversations moving is another job in itself. We handle that work and personally qualify the business opportunities we introduce.</p></div></div></section><section class="section workflow"><div class="container"><span class="eyebrow">WHAT GUIDES US</span><div class="workflow-grid"><div><span class="step-number">01</span><h3>Clarity before complexity.</h3><p>Start with the business need. Agree on the scope. Make the next step easy to understand.</p></div><div><span class="step-number">02</span><h3>Your voice matters.</h3><p>Good marketing should feel like your business. Your knowledge and feedback belong in the process.</p></div><div><span class="step-number">03</span><h3>Useful technology. Human judgment.</h3><p>Tools can help move the work forward. People set the direction, review the details, and stay accountable.</p></div></div></div></section><section class="section"><div class="container intro-grid"><span class="eyebrow">A RELATIONSHIP, WITH A RHYTHM</span><div><h2>Know what’s happening.<br><em>Know what’s next.</em></h2><p>We agree on deliverables, feedback, and reporting before work begins. The goal is a working relationship where the responsibilities are clear and progress is easy to discuss.</p>{link('See the workspace preview','/platform/dashboard/','text-button')}</div></div></section>{cta()}'''
 write('about/index.html',doc('Our approach | Revixly','A practical plan, hands-on support, and a shared view of your online presence. Learn how Revixly works.',about,'/about/'))
 contact=f'''<section class="section contact-section"><div class="container contact-grid"><div><span class="eyebrow">LET’S TALK</span><h1>Talk to <em>Revixly.</em></h1><p class="lede">Tell us about your business, what’s working, and what you’d like to improve.</p></div><div class="contact-options"><a href="/book-demo/">{icon('clock')}<h2>Request a website review.</h2><p>Request a 15-minute review of what a customer sees when they look you up.</p><span class="text-link">Arrange your review {icon('arrow')}</span></a><a href="mailto:info@revixly.com">{icon('mail')}<h2>Start with a note.</h2><p>Prefer email? Tell us a little about your business and the support you’re looking for.</p><span class="text-link">info@revixly.com {icon('arrow')}</span></a></div></div></section>'''
+contact += f'''<section class="contact-location"><div class="container model-layout">
+<div><h2>Our address</h2>{contact_details()}</div>
+<iframe loading="lazy" title="Map of Revixly’s Wilmington address" width="640" height="340"
+    referrerpolicy="strict-origin-when-cross-origin"
+    src="https://maps.google.com/maps?q={MAP_QUERY}&amp;z=16&amp;output=embed"></iframe>
+</div></section>'''
 write('contact/index.html',doc('Contact Revixly','Book a conversation or email info@revixly.com to discuss your business and online presence.',contact,'/contact/'))
 review_email = ('mailto:info@revixly.com?subject=Request%20a%2015-minute%20website%20review'
                 '&amp;body=My%20website%3A%20%0AService%20area%3A%20%0A'
@@ -152,6 +180,7 @@ legal={
  ('Booking a conversation','You can request a 15-minute review by email or use Calendly to book a 30-minute conversation. If you schedule a meeting, the information you enter is handled through that service and is available to the meeting organizer. Review Calendly’s privacy information before submitting your details.'),
  ('Technical information','Website hosting providers may process technical request information, such as IP addresses and browser details, to deliver and protect the website. This site does not include advertising trackers or analytics scripts in its published code.'),
  ('Demonstration data','The interactive workspace preview uses illustrative content. Demo approvals and feedback are held only in the current page session and are not sent to Revixly by this website.'),
+ ('Address map','The contact page embeds Google Maps. When the map loads, your browser connects to Google to display the address.'),
  ('Other services','The customer portal and external websites are separate services. This notice does not describe all data processing involved in a customer engagement; applicable service and data terms should be agreed as part of that engagement.'),
  ('Questions and requests','Email info@revixly.com with questions about information you have shared with Revixly. We will review your request and discuss the appropriate next steps.')]),
  'terms':('Website terms','Please read these terms when using the Revixly marketing website.',[
