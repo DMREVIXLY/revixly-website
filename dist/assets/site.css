@@ -91,3 +91,11 @@
 .industry-panel small { color:var(--muted); line-height:1.55; margin-top:.2rem; }
 .industry-panel .icon { color:var(--teal); width:18px; }
 .service-directory { background:white; }
+
+.intro-samples .eyebrow {margin-bottom:.7rem}
+.intro-samples details {border-top:1px solid var(--line)}
+.intro-samples summary {padding:.9rem .25rem;cursor:pointer;font-weight:700}
+.intro-samples details[open] summary {color:var(--blue-dark)}
+.intro-samples details p {padding:.8rem 1rem;background:var(--soft);border-radius:8px}
+.intro-samples details a {border:0; color:var(--blue-dark)}
+.intro-samples summary:focus-visible {outline:2px solid var(--blue)}
