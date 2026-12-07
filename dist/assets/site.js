@@ -41,7 +41,7 @@
 (() => {
   const widget = document.createElement('div');
   widget.className = 'rev-chat';
-  widget.innerHTML = `<section hidden aria-label="Revixly chat"><header><strong>Ask Revixly</strong><button type="button" aria-label="Close chat">×</button></header><div class="chat-body"><p>Ask about services, fees, or qualified introductions.</p><div role="log" aria-live="polite"></div><div class="chat-options"><button>Services</button><button>Fees</button><button>Request a review</button></div><form><label>Your question<input required maxlength="500" autocomplete="off"></label><button>Ask</button></form><form hidden class="chat-lead"><label>Your email<input type="email" required maxlength="254"></label><label>What would you like help with?<textarea required maxlength="900"></textarea></label><button>Open email draft</button><small>Send the draft in your email app to reach info@revixly.com.</small></form></div></section><button class="chat-launch" aria-expanded="false">Ask Revixly</button>`;
+  widget.innerHTML = `<section hidden aria-label="Revixly chat"><header><strong>Ask Revixly</strong><button type="button" aria-label="Close chat">×</button></header><div class="chat-body"><div role="log" aria-live="polite"></div><div class="chat-options"><button>Services</button><button>Fees</button><button>Request a review</button></div><form><label>Your question<input required maxlength="500" autocomplete="off"></label><button>Ask</button></form><form hidden class="chat-lead"><label>Your email<input type="email" required maxlength="254"></label><label>What would you like help with?<textarea required maxlength="900"></textarea></label><button>Open email draft</button><small>Send the draft in your email app to reach info@revixly.com.</small></form></div></section><button class="chat-launch" aria-expanded="false">Ask Revixly</button>`;
   document.body.append(widget);
   const panel = widget.querySelector('section'), launch = widget.querySelector('.chat-launch');
   const [question, lead] = widget.querySelectorAll('form');
@@ -54,22 +54,60 @@
   launch.onclick = () => toggle(panel.hidden);
   widget.querySelector('header button').onclick = () => toggle(false);
   widget.onkeydown = event => { if (event.key === 'Escape') toggle(false); };
-  function answer(query) {
-    const topics = [
-      [/price|pricing|cost|fees?|monthly|budget/i, 'There is a one-time setup fee. After setup, there is no monthly service fee for the agreed digital presence work. We agree on a budget and fee per qualified introduction before starting.'],
-      [/qualif|introduction|leads?/i, 'We agree on fit with you, then personally check the prospect’s needs, location, and interest before making an introduction.'],
-      [/property|landlord|rental/i, 'For property managers, we help rental owners find your expertise and qualify introductions by location, property type, unit count, and interest.'],
-      [/service|marketing|seo|reviews|social|listing/i, 'We improve websites and listings, manage review requests, and turn customer questions into FAQs, articles, and social posts.'],
-      [/address|located|phone|contact/i, 'Reach us at +1 (409) 302-2693 or info@revixly.com. Our address is 1007 N Orange St., 4th Floor, Suite #5702, Wilmington, DE 19801.']
-    ];
-    const review = /request|book|demo|meeting|15.minute/i.test(query);
-    const match = topics.find(([pattern]) => pattern.test(query));
-    const response = document.createElement('p');
-    response.textContent = review ? 'Tell us about your business to request a 15-minute review.' : match ? match[1] : 'Our team can help with that question. Send it to us below.';
-    log.replaceChildren(response);
-    lead.hidden = !review && !!match;
-    if (!lead.hidden && !review) lead.querySelector('textarea').value = query;
-    if (review && !lead.querySelector('textarea').value) lead.querySelector('textarea').value = 'I would like a 15-minute website review.';
+  let industry = '';
+  let awaiting = '';
+  const history = [];
+  function say(who, words) {
+    const line = document.createElement('p');
+    const speaker = document.createElement('strong');
+    speaker.textContent = who + ' · ';
+    line.append(speaker, document.createTextNode(words));
+    log.append(line);
+    history.push(who + ': ' + words);
+    log.scrollTop = log.scrollHeight;
+  }
+  say('Revixly', 'Hi! What would you like help with today? You can ask me about getting found online, attracting customers, or how our fees work.');
+  function answer(raw) {
+    const query = raw.trim();
+    if (!query) return;
+    say('You', query);
+    if (/property manag|rental|landlord/i.test(query)) industry = 'property management';
+    if (/hvac|heating|cooling/i.test(query)) industry = 'HVAC';
+    const yes = /^(yes|yeah|yep|sure|please|ok|okay|sounds good|go ahead)\b/i.test(query);
+    const previous = awaiting;
+    awaiting = '';
+    lead.hidden = true;
+    let reply;
+    if (/book|schedule|meeting|request a review|15.minute|talk to|human|email my/i.test(query) || (yes && previous === 'review')) {
+      reply = 'Let’s get that to our team. Add your email below and edit the note if you like. You’ll send it from your email app.';
+      lead.hidden = false;
+      lead.querySelector('textarea').value = ('I would like to discuss this with Revixly.\n\n' + history.slice(-10).join('\n')).slice(0,900);
+    } else if (/price|pricing|cost|fees?|monthly|budget|how much/i.test(query)) {
+      reply = 'There’s a one-time setup fee. After that, there’s no monthly service fee for the agreed digital presence work. We agree on your budget and the fee per qualified introduction upfront. Want to know what counts as qualified?';
+      awaiting = 'qualify';
+    } else if (/qualif|introduc|leads?/i.test(query) || (yes && previous === 'qualify')) {
+      reply = industry === 'property management' ? 'We speak with the owner about location, property type, unit count, and interest in speaking with you. You agree on the criteria first.' : 'We speak with the prospect, confirm their needs and location, and check that they want to talk with your team. You agree on the criteria first.';
+      reply += ' Would you like to discuss your criteria in a 15-minute review?';
+      awaiting = 'review';
+    } else if (/address|located|phone|contact|email/i.test(query)) {
+      reply = 'You can call +1 (409) 302-2693 or email info@revixly.com. Our address is 1007 N Orange St., 4th Floor, Suite #5702, Wilmington, DE 19801.';
+    } else if (/services?|marketing|what do you do|help my business/i.test(query) && !industry) {
+      reply = 'We fix gaps in websites and listings, manage review requests, and publish answers to the questions customers ask. What kind of business do you run?';
+      awaiting = 'industry';
+    } else if (/reviews?|seo|google|listing|visibility|social|website/i.test(query)) {
+      reply = /reviews?/i.test(query) ? 'We help you ask customers for honest reviews after the work is done.' : /social/i.test(query) ? 'We turn the questions your customers ask into social posts that show what your team does best.' : 'We compare your website and listings, correct conflicting details, and make your services easier to find.';
+      reply += ' Would you like us to look at your website together for 15 minutes?';
+      awaiting = 'review';
+    } else if (previous === 'industry' || /hvac|heating|cooling|property manag|rental|landlord/i.test(query)) {
+      reply = industry === 'property management' ? 'For property managers, we help owners discover what your team does and personally qualify owner inquiries.' : industry === 'HVAC' ? 'For HVAC teams, we can make service areas and repair options clearer to homeowners searching nearby.' : 'Thanks. We can start by reviewing what a prospective customer sees when they look you up.';
+      reply += ' Is your priority getting found online or getting qualified introductions?';
+    } else if (/^(hi|hey|hello|thanks|no)\b/i.test(query)) {
+      reply = 'What would you like to explore? I can help with visibility, reviews, qualified introductions, or pricing.';
+    } else {
+      reply = 'I don’t have a specific answer to that yet. Would you like to pass your question to our team?';
+      awaiting = 'review';
+    }
+    say('Revixly', reply);
   }
   widget.querySelectorAll('.chat-options button').forEach(button => button.onclick = () => answer(button.textContent));
   question.onsubmit = event => { event.preventDefault(); answer(field.value); field.value = ''; };

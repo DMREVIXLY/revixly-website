@@ -78,3 +78,7 @@
 .rev-chat form,.chat-options,.rev-chat [role=log] p { margin-top:10px; }
 .chat-options { display:flex; gap:5px; flex-wrap:wrap; }
 .rev-chat input,.rev-chat textarea { width:100%; border:1px solid #79939a; border-radius:6px; padding:8px; font:inherit; }
+
+.rev-chat [role=log] { overflow-y:auto; max-height:min(30dvh,240px); }
+.rev-chat [role=log] p { padding:.55rem .7rem; border-radius:8px; background:var(--soft); }
+.rev-chat [role=log] p:nth-child(even) { background:white; border:1px solid var(--line); margin-left:1rem; }
