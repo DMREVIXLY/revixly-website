@@ -36,7 +36,7 @@ SERVICES=[
 
 def header():
  items=''.join(f'<a href="/platform/{s["slug"]}/"><span class="menu-icon">{icon(s["icon"])}</span><span>{s["name"]}<small>{s["tag"]}</small></span>{icon("arrow")}</a>' for s in SERVICES)
- return f'''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-wrap">{logo()}<nav class="desktop-nav" aria-label="Main navigation"><details class="service-menu"><summary>Services {icon('chevron')}</summary><div class="mega-menu">{items}</div></details><a href="/#how-it-works">How it works</a><a href="/property-management/">Property management</a><a href="/about/">Our approach</a></nav><div class="nav-actions"><a class="login-link" href="{APP}">Client login</a>{link('Request a review','/book-demo/','primary small')}<button class="mobile-toggle" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false">{icon('menu')}</button></div></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}<a href="/property-management/">Property management</a><a href="/about/">Our approach</a><a href="{APP}">Client login</a></nav></header>'''
+ return f'''<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-wrap">{logo()}<nav class="desktop-nav" aria-label="Main navigation"><details class="service-menu"><summary>Services {icon('chevron')}</summary><div class="mega-menu">{items}</div></details><a href="/#how-it-works">How it works</a><a href="/#industries">Industries</a><a href="/about/">Our approach</a></nav><div class="nav-actions"><a class="login-link" href="{APP}">Client login</a>{link('Request a review','/book-demo/','primary small')}<button class="mobile-toggle" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false">{icon('menu')}</button></div></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}</a>' for s in SERVICES)}<a href="/#industries">Industries</a><a href="/about/">Our approach</a><a href="{APP}">Client login</a></nav></header>'''
 
 STREET = '1007 N Orange St.'
 SUITE = '4th Floor, Suite #5702'
@@ -91,18 +91,17 @@ def steps():
     </div></div></section>'''
 
 home = f'''<section class="offer-hero"><div class="container offer-grid">
-<div><span class="eyebrow">REVIXLY · AI MARKETING AGENCY</span>
-<h1>Give your next customer a reason to <em>call you.</em></h1>
-<p class="lede">Revixly helps service businesses show people what they do best. We fix gaps in your website and listings, publish answers from your team, and personally qualify the prospects we introduce.</p>
-<div class="hero-actions">{review_link()}<a class="text-link" href="#fees">How fees work</a></div></div>
-<aside class="field-note" id="the-story"><span class="eyebrow">EXAMPLE · PROPERTY MANAGEMENT</span>
-<h2>Who handles repairs when I live out of state?</h2>
-<dl><dt>What the owner finds</dt><dd>A page that lists “full-service management.”</dd>
-<dt>What the team actually does</dt><dd>An in-house crew can visit the rental, coordinate repairs, and update the owner.</dd></dl>
-<a class="text-link" href="{PROPERTY}">See the property management offer</a></aside>
-</div></section>{steps()}{opportunity_model()}
-<section class="section" id="services"><div class="container model-layout"><div><span class="eyebrow">SERVICES</span><h2>Where we do the work</h2></div>
-<div class="offer-services">{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in SERVICES)}</div></div></section>
+<div><span class="eyebrow">MARKETING FOR SERVICE BUSINESSES</span>
+<h1>Help the right customers <em>find you.</em></h1>
+<p class="lede">We make it easier to see what you do, where you work, and why people choose you. Then we speak with interested prospects and introduce the ones who fit your business.</p>
+<div class="hero-actions">{review_link()}<a class="text-link" href="#how-it-works">How it works</a></div></div>
+<nav class="industry-panel" id="industries" aria-labelledby="industry-title"><h2 id="industry-title">Explore by industry</h2>
+<a href="/hvac/"><span><strong>Heating &amp; air conditioning</strong><small>Reach homeowners seeking service or a replacement quote.</small></span>{icon('arrow')}</a>
+<a href="{PROPERTY}"><span><strong>Property management</strong><small>Reach rental owners looking for a management partner.</small></span>{icon('arrow')}</a>
+<a href="#how-it-works"><span><strong>Other service businesses</strong><small>See how we find customers in your service area.</small></span>{icon('arrow')}</a>
+</nav></div></section>{steps()}
+<section class="section service-directory" id="services"><div class="container model-layout"><div><h2>What we can manage for you</h2></div>
+<div class="offer-services">{''.join(f'<a href="/platform/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in SERVICES)}</div></div></section>{opportunity_model()}
 <section class="section faq-section"><div class="container faq-grid"><h2>Before we talk</h2>{faq([
     ('What counts as a qualified opportunity?', 'We agree on the service needed, location, and decision-maker before outreach starts. We speak with the prospect to confirm fit and interest in talking with your team before making an introduction.'),
     ('How can I see what the work generates?', 'We review the changes made and the introductions delivered with you. Your team tells us which conversations became proposals or paying customers so we can connect the work to actual business.'),
@@ -124,6 +123,19 @@ property_page = f'''<section class="offer-hero"><div class="container offer-grid
 <section class="section"><div class="container model-layout"><h2>Follow an introduction through to signed units.</h2><div><p>One owner can bring several doors. Alongside the work we publish, we review who was introduced, which owners spoke with you, and how many units you signed, using the outcomes your team shares.</p></div></div></section>{cta()}'''
 write('property-management/index.html', doc('Property Management Marketing & Owner Introductions | Revixly',
     'Revixly helps rental owners discover your property management company, answers their questions online, and personally qualifies owner introductions.', property_page, PROPERTY))
+hvac = f'''<section class="offer-hero"><div class="container offer-grid"><div><span class="eyebrow">MARKETING FOR HVAC CONTRACTORS</span>
+<h1>Get inquiries for the work your crew <em>wants to book.</em></h1>
+<p class="lede">Tell us which ZIP codes you cover and whether you want repair calls, maintenance customers, or replacement estimates. We shape your website, listings, and outreach around those priorities.</p>
+<div class="hero-actions">{review_link()}<a class="text-link" href="#fees">How fees work</a></div></div>
+<aside class="field-note"><span class="eyebrow">EXAMPLE · A HOMEOWNER’S SEARCH</span><h2>“Do you replace heat pumps in my neighborhood?”</h2>
+<p>A homeowner who finds your company through a referral still needs two answers. We make the equipment you service and the towns you cover easy to find before they call.</p></aside></div></section>
+<section class="section workflow"><div class="container"><h2>From a local search to an estimate</h2><div class="workflow-grid">
+<div><h3>Show where you work.</h3><p>We compare your listing, hours, phone number, and service pages so homeowners know which jobs you handle and how to reach your team.</p></div>
+<div><h3>Answer the questions before the call.</h3><p>We turn your technicians’ answers about repairs, replacements, and seasonal maintenance into useful pages and posts. We also help request reviews after completed work.</p></div>
+<div><h3>Check whether the job fits.</h3><p>For each introduction, we confirm the service location, equipment or job requested, timing, and interest in a call. Your team schedules the visit and tells us which estimates became booked jobs.</p></div>
+</div></div></section>{opportunity_model()}{cta()}'''
+write('hvac/index.html', doc('HVAC Marketing & Qualified Customer Introductions | Revixly',
+    'Reach homeowners looking for HVAC repairs, maintenance, and replacement estimates in your service area. See how Revixly qualifies introductions.', hvac, '/hvac/'))
 site_identity = {
     "@context": "https://schema.org",
     "@graph": [
@@ -196,7 +208,7 @@ for slug,(title,intro,sections) in legal.items():
  write(slug+'/index.html',doc(title+' | Revixly',intro,body,'/'+slug+'/'))
 write('404.html',doc('Page not found | Revixly','Find your way back to Revixly.',f'<section class="section missing"><div class="container"><span class="eyebrow">404 · A SMALL DETOUR</span><h1>Let’s get you<br><em>back on track.</em></h1><p>This page could not be found.</p>{link("Back to Revixly","/")}</div></section>'))
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://www.revixly.com/sitemap.xml\n')
-routes=['/', PROPERTY]+[f'/platform/{s["slug"]}/' for s in SERVICES]+['/platform/dashboard/','/about/','/contact/','/book-demo/','/privacy/','/terms/']
+routes=['/', PROPERTY, '/hvac/']+[f'/platform/{s["slug"]}/' for s in SERVICES]+['/platform/dashboard/','/about/','/contact/','/book-demo/','/privacy/','/terms/']
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://www.revixly.com{r}</loc></url>' for r in routes)+'</urlset>')
 write('_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/*\n  Cache-Control: public, max-age=86400\n')
 # A compact favicon derived from the same R form, used only as interface branding.

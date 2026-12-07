@@ -82,3 +82,12 @@
 .rev-chat [role=log] { overflow-y:auto; max-height:min(30dvh,240px); }
 .rev-chat [role=log] p { padding:.55rem .7rem; border-radius:8px; background:var(--soft); }
 .rev-chat [role=log] p:nth-child(even) { background:white; border:1px solid var(--line); margin-left:1rem; }
+
+.industry-panel { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1.25rem,3vw,2.75rem); box-shadow:0 14px 50px #123f450c; }
+.industry-panel h2 { font-size:clamp(1.55rem,2.3vw,2.25rem); margin-bottom:1rem; }
+.industry-panel a { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.1rem .25rem; border-top:1px solid var(--line); }
+.industry-panel a:hover strong { color:var(--blue); text-decoration:underline; }
+.industry-panel strong,.industry-panel small { display:block; }
+.industry-panel small { color:var(--muted); line-height:1.55; margin-top:.2rem; }
+.industry-panel .icon { color:var(--teal); width:18px; }
+.service-directory { background:white; }
