@@ -41,7 +41,7 @@
 (() => {
   const widget = document.createElement('div');
   widget.className = 'rev-chat';
-  widget.innerHTML = `<section hidden aria-label="Revixly chat"><header><strong>Ask Revixly</strong><button type="button" aria-label="Close chat">×</button></header><div class="chat-body"><div role="log" aria-live="polite"></div><div class="chat-options"><button>Services</button><button>Fees</button><button>Request a review</button></div><form><label>Your question<input required maxlength="500" autocomplete="off"></label><button>Ask</button></form><form hidden class="chat-lead"><label>Your email<input type="email" required maxlength="254"></label><label>What would you like help with?<textarea required maxlength="900"></textarea></label><button>Open email draft</button><small>Send the draft in your email app to reach info@revixly.com.</small></form></div></section><button class="chat-launch" aria-expanded="false">Ask Revixly</button>`;
+  widget.innerHTML = `<section hidden aria-label="Revixly chat"><header><strong>Ask Revixly</strong><button type="button" aria-label="Close chat">×</button></header><div class="chat-body"><div role="log" aria-live="polite"></div><div class="chat-options"><button>Services</button><button>Fees</button><button>Request a review</button></div><form><label>Your question<input required maxlength="500" autocomplete="off"></label><button>Ask</button></form><form hidden class="chat-lead"><label>Your email<input type="email" required maxlength="254"></label><label>What would you like help with?<textarea required maxlength="900"></textarea></label><small>By sending, you agree that Revixly can reply about this inquiry. <a href="/privacy/">Privacy notice</a></small><button>Send my inquiry</button><p role="status"></p></form></div></section><button class="chat-launch" aria-expanded="false">Ask Revixly</button>`;
   document.body.append(widget);
   const panel = widget.querySelector('section'), launch = widget.querySelector('.chat-launch');
   const [question, lead] = widget.querySelectorAll('form');
@@ -54,6 +54,11 @@
   launch.onclick = () => toggle(panel.hidden);
   widget.querySelector('header button').onclick = () => toggle(false);
   widget.onkeydown = event => { if (event.key === 'Escape') toggle(false); };
+  const quickBook = document.createElement('a');
+  quickBook.href = document.querySelector('.nav-actions .primary').href;
+  quickBook.className = 'chat-book';
+  quickBook.textContent = 'Book my website review';
+  widget.querySelector('.chat-options').append(quickBook);
   let industry = '';
   let awaiting = '';
   const history = [];
@@ -73,15 +78,16 @@
     say('You', query);
     if (/property manag|rental|landlord/i.test(query)) industry = 'property management';
     if (/hvac|heating|cooling/i.test(query)) industry = 'HVAC';
+    if (/remodel|design.build|renovation/i.test(query)) industry = 'remodeling';
     const yes = /^(yes|yeah|yep|sure|please|ok|okay|sounds good|go ahead)\b/i.test(query);
     const previous = awaiting;
     awaiting = '';
     lead.hidden = true;
     let reply;
     if (/book|schedule|meeting|request a review|15.minute|talk to|human|email my/i.test(query) || (yes && previous === 'review')) {
-      reply = 'Let’s get that to our team. Add your email below and edit the note if you like. You’ll send it from your email app.';
+      reply = 'Add your email and the question you’d like Revixly to answer. You can review the note before sending.';
       lead.hidden = false;
-      lead.querySelector('textarea').value = ('I would like to discuss this with Revixly.\n\n' + history.slice(-10).join('\n')).slice(0,900);
+      lead.querySelector('textarea').value = history.filter(line => line.startsWith('You: ')).slice(-3).map(line => line.slice(5)).join(' — ').slice(0,900);
     } else if (/price|pricing|cost|fees?|monthly|budget|how much/i.test(query)) {
       reply = 'There’s a one-time setup fee. After that, there’s no monthly service fee for the agreed digital presence work. We agree on your budget and the fee per qualified introduction upfront. Want to know what counts as qualified?';
       awaiting = 'qualify';
@@ -98,8 +104,8 @@
       reply = /reviews?/i.test(query) ? 'We help you ask customers for honest reviews after the work is done.' : /social/i.test(query) ? 'We turn the questions your customers ask into social posts that show what your team does best.' : 'We compare your website and listings, correct conflicting details, and make your services easier to find.';
       reply += ' Would you like us to look at your website together for 15 minutes?';
       awaiting = 'review';
-    } else if (previous === 'industry' || /hvac|heating|cooling|property manag|rental|landlord/i.test(query)) {
-      reply = industry === 'property management' ? 'For property managers, we help owners discover what your team does and personally qualify owner inquiries.' : industry === 'HVAC' ? 'For HVAC teams, we can make service areas and repair options clearer to homeowners searching nearby.' : 'Thanks. We can start by reviewing what a prospective customer sees when they look you up.';
+    } else if (previous === 'industry' || /hvac|heating|cooling|property manag|rental|landlord|remodel|renovation|design.build/i.test(query)) {
+      reply = industry === 'remodeling' ? 'For remodelers, we connect project portfolios to consultations and check scope, location, budget expectations, and timing.' : industry === 'property management' ? 'For property managers, we help owners discover what your team does and personally qualify owner inquiries.' : industry === 'HVAC' ? 'For HVAC teams, we can make service areas and repair options clearer to homeowners searching nearby.' : 'Thanks. We can start by reviewing what a prospective customer sees when they look you up.';
       reply += ' Is your priority getting found online or getting qualified introductions?';
     } else if (/^(hi|hey|hello|thanks|no)\b/i.test(query)) {
       reply = 'What would you like to explore? I can help with visibility, reviews, qualified introductions, or pricing.';
@@ -111,9 +117,64 @@
   }
   widget.querySelectorAll('.chat-options button').forEach(button => button.onclick = () => answer(button.textContent));
   question.onsubmit = event => { event.preventDefault(); answer(field.value); field.value = ''; };
-  lead.onsubmit = event => {
+  const submit = lead.querySelector('button');
+  const receipt = lead.querySelector('[role="status"]');
+  let submissionId = crypto.randomUUID();
+  lead.addEventListener('input', () => {
+    submissionId = crypto.randomUUID();
+    receipt.textContent = '';
+  });
+  lead.onsubmit = async event => {
     event.preventDefault();
-    const body = lead.querySelector('textarea').value + '\n\nReply to: ' + lead.querySelector('input').value;
-    window.location.href = 'mailto:info@revixly.com?subject=Revixly%20website%20inquiry&body=' + encodeURIComponent(body);
+    if (submit.disabled) return;
+    submit.disabled = true;
+    receipt.textContent = 'Sending…';
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch('https://kcsrmcywcmyyznjfbiue.supabase.co/rest/v1/rpc/submit_website_inquiry', {
+        method: 'POST',
+        headers: {apikey: 'sb_publishable_PdZEXgk9XqmWk-oWL7-lrw_szGxqgP9', 'Content-Type': 'application/json'},
+        signal: controller.signal,
+        body: JSON.stringify({
+          submission_id: submissionId,
+          reply_email: lead.querySelector('input').value.trim(),
+          note: lead.querySelector('textarea').value.trim(),
+          page_path: location.pathname,
+          campaign_name: new URL(location.href).searchParams.get('utm_campaign')?.slice(0,100) || ''
+        })
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      lead.reset();
+      lead.hidden = true;
+      receipt.textContent = '';
+      submissionId = crypto.randomUUID();
+      say('Revixly', 'Your inquiry reached our team. We can reply at the email you supplied. You can also choose a meeting time above.');
+      field.focus();
+    } catch {
+      receipt.textContent = 'Delivery could not be confirmed. Retry here or email info@revixly.com.';
+    } finally {
+      clearTimeout(timeout);
+      submit.disabled = false;
+    }
   };
+})();
+
+// Carry outreach campaign labels into Calendly for the sales team’s booking report.
+(() => {
+  const incoming = new URL(location.href).searchParams;
+  const fields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  for (const anchor of document.querySelectorAll('a[href]')) {
+    const target = new URL(anchor.href);
+    const calendar = target.hostname === 'calendly.com';
+    if (!calendar && (target.origin !== location.origin || target.pathname === location.pathname)) continue;
+    for (const field of fields) {
+      const value = incoming.get(field);
+      if (value && !target.searchParams.has(field)) target.searchParams.set(field, value.slice(0,100));
+    }
+    if (calendar && !target.searchParams.has('utm_content')) {
+      target.searchParams.set('utm_content', location.pathname.replaceAll('/', '-') || 'home');
+    }
+    anchor.href = target.href;
+  }
 })();

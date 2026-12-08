@@ -222,3 +222,52 @@
 @media (max-width: 580px) {
   .impact-steps { grid-template-columns: 1fr; }
 }
+
+
+/* Review pages pair editorial headlines with the existing Manrope body face. */
+:root {
+  --paper:#f8f8f3; --ink:#153833; --muted:#465d55; --line:#cfdbd1;
+  --blue:#0c6757; --blue-dark:#095043; --teal:#116451;
+}
+.site-header { background:#f8f8f3f5; border-bottom-color:var(--line); }
+.button.primary { border-radius:999px; background:#0c6757; color:white; }
+.button.primary:hover { background:#084c40; }
+h1,h2 { text-wrap:balance; }
+.conversion-hero,.market-hero { background:#f1f4e9; padding-block:clamp(3rem,6vw,6.5rem); }
+.conversion-grid,.engagement-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.conversion-hero h1,.market-hero h1,.review-close h2,.study-caption h2,.engagement h2,.market-study h2 {
+  font-family:Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.045em; line-height:1.04;
+}
+.conversion-hero h1,.market-hero h1 {font-size:clamp(3rem,5.7vw,6rem);max-width:17ch}
+.conversion-hero em,.market-hero em,.review-close em {font-style:italic;color:var(--teal)}
+.conversion-hero .lede,.market-hero .lede {margin:1.3rem 0 1.5rem;max-width:48ch;font-size:clamp(1rem,1.45vw,1.2rem)}
+.market-links {display:flex;gap:.3rem 1.25rem;flex-wrap:wrap;margin-top:1rem}
+.market-links a {padding:.55rem 0;text-decoration:underline;text-underline-offset:4px;color:var(--blue-dark);font-weight:650}
+.review-note {background:#173f38;color:#fff;padding:clamp(1.75rem,4vw,3.5rem);border-radius:4px 32px 4px 4px}
+.review-note .eyebrow {color:#b7e4c4}
+.review-note h2 {font-size:clamp(1.8rem,3vw,3rem);max-width:19ch}
+.review-note p {margin-top:1.1rem;color:#e7eee5}
+.review-note .takeaway {border-top:1px solid #648078;padding-top:1.1rem;font-weight:650}
+.proof-section,.market-study,.engagement,.review-close {padding-block:clamp(2.75rem,5.5vw,6rem)}
+.proof-section,.market-study {background:white}
+.review-figure {margin:0;background:#fbfaf4;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.review-figure img {width:100%;height:clamp(155px,17vw,245px);object-fit:cover;object-position:center 42%}
+.review-figure figcaption {padding:clamp(1.3rem,3vw,2.1rem)}
+.review-figure h3 {font-size:clamp(1.5rem,2.5vw,2.25rem);max-width:24ch}
+.review-figure p,.engagement p,.review-close p {margin:1rem 0;color:var(--muted);max-width:58ch}
+.sample-action {display:inline-flex;padding:.45rem .85rem;background:#dbebdb;border-radius:5px;color:#284b35;font-weight:650}
+.engagement-grid {align-items:start}.fee-note {border-left:3px solid #95b99c;padding-left:1.4rem}
+.fee-note summary {cursor:pointer;color:var(--blue-dark);font-weight:650}
+.review-close {background:#e3eedf}
+.review-close-inner {display:flex;gap:2rem;align-items:center;justify-content:space-between}
+.review-close-inner>.button {flex-shrink:0}
+.sample-notes {display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0 0}
+.sample-notes div {padding-top:1rem;border-top:2px solid #94b9a6}.sample-notes dt {font-weight:750}.sample-notes dd {margin:.6rem 0 0;color:var(--muted)}
+.review-promise {color:var(--muted);font-size:.88rem;margin-top:.8rem}
+@media(max-width:800px) {
+  .conversion-grid,.engagement-grid,.sample-notes {grid-template-columns:1fr}
+  .review-close-inner {display:block}.review-close-inner>.button {margin-top:.65rem}
+}
+.rev-chat .chat-book { display:inline-flex;align-items:center;padding:7px 10px;color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px; }
+.rev-chat small a { text-decoration:underline }
+.rev-chat button:disabled { opacity:.7 }
